@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "disclaimer": "Decision-support prototype. Not a substitute for clinical judgement. Verify every drug, dose, and referral against the current Cameroon MoPH Standard Treatment Guidelines and WHO AWaRe guidance before clinical use.",
+    "sources": [
+      "WHO AWaRe (Access, Watch, Reserve) Antibiotic Book, World Health Organization, 2022/2023",
+      "WHO Model List of Essential Medicines / AWaRe classification 2023",
+      "Lim WS et al. CURB-65/CRB-65, Thorax 2003;58:377-382",
+      "PLACEHOLDER: Cameroon Ministry of Public Health Standard Treatment Guidelines 2023 — REPLACE doses/choices with the official national protocol"
+    ],
+    "doses_are_typical_adult": true,
+    "note": "Doses shown are typical adult values for orientation only and MUST be confirmed against the national formulary and adjusted for weight, renal function, and pregnancy."
+  },
+
+  "aware": {
+    "amoxicillin": "Access",
+    "amoxicillin-clavulanic acid": "Access",
+    "ampicillin": "Access",
+    "benzylpenicillin": "Access",
+    "doxycycline": "Access",
+    "gentamicin": "Access",
+    "cotrimoxazole": "Access",
+    "azithromycin": "Watch",
+    "clarithromycin": "Watch",
+    "ceftriaxone": "Watch",
+    "cefotaxime": "Watch",
+    "levofloxacin": "Watch",
+    "oseltamivir": "not-an-antibiotic"
+  },
+
+  "referral_urgency": {
+    "ROUTINE": "Manage at this facility; routine review and safety-netting advice.",
+    "PROMPT": "Arrange admission or referral to a higher-level facility within hours; begin treatment now.",
+    "EMERGENCY": "Immediate resuscitation and urgent referral/transfer; do not delay."
+  },
+
+  "regimens": {
+    "Bacterial Pneumonia": {
+      "Mild": {
+        "referral": "ROUTINE",
+        "first_line": [
+          {"drug": "amoxicillin", "route": "oral", "dose": "1 g three times daily", "duration": "5 days"}
+        ],
+        "penicillin_allergy": [
+          {"drug": "azithromycin", "route": "oral", "dose": "500 mg once daily", "duration": "3 days"},
+          {"drug": "doxycycline", "route": "oral", "dose": "100 mg twice daily", "duration": "5 days"}
+        ],
+        "rationale": "Non-severe community-acquired pneumonia: oral amoxicillin is the WHO AWaRe first-choice (Access)."
+      },
+      "Moderate": {
+        "referral": "PROMPT",
+        "first_line": [
+          {"drug": "amoxicillin-clavulanic acid", "route": "oral", "dose": "875/125 mg twice daily", "duration": "5-7 days"}
+        ],
+        "add_if_atypical": [
+          {"drug": "azithromycin", "route": "oral", "dose": "500 mg once daily", "duration": "3 days"}
+        ],
+        "penicillin_allergy": [
+          {"drug": "azithromycin", "route": "oral", "dose": "500 mg once daily", "duration": "3 days"}
+        ],
+        "rationale": "Consider admission; broaden cover and add a macrolide if atypical pathogens are suspected."
+      },
+      "Severe/Critical": {
+        "referral": "EMERGENCY",
+        "first_line": [
+          {"drug": "ceftriaxone", "route": "IV", "dose": "2 g once daily", "duration": "review at 48-72 h"},
+          {"drug": "clarithromycin", "route": "IV/oral", "dose": "500 mg twice daily", "duration": "review at 48-72 h"}
+        ],
+        "penicillin_allergy": [
+          {"drug": "levofloxacin", "route": "IV/oral", "dose": "750 mg once daily", "duration": "review at 48-72 h"}
+        ],
+        "rationale": "Severe CAP: WHO AWaRe Book recommends a third-generation cephalosporin (ceftriaxone/cefotaxime) combined with a macrolide; give oxygen and admit."
+      }
+    },
+
+    "Viral Pneumonia": {
+      "Mild": {
+        "referral": "ROUTINE",
+        "first_line": [
+          {"drug": "supportive care", "route": "-", "dose": "antipyretics, fluids, rest", "duration": "-"}
+        ],
+        "add_if_influenza": [
+          {"drug": "oseltamivir", "route": "oral", "dose": "75 mg twice daily", "duration": "5 days"}
+        ],
+        "rationale": "Antibiotics are not routinely indicated for viral pneumonia; treat symptomatically and consider oseltamivir if influenza is likely and within the treatment window."
+      },
+      "Moderate": {
+        "referral": "PROMPT",
+        "first_line": [
+          {"drug": "supportive care", "route": "-", "dose": "oxygen if SpO2 < 92%, fluids", "duration": "-"}
+        ],
+        "add_if_influenza": [
+          {"drug": "oseltamivir", "route": "oral", "dose": "75 mg twice daily", "duration": "5 days"}
+        ],
+        "consider_bacterial_coinfection": [
+          {"drug": "amoxicillin-clavulanic acid", "route": "oral", "dose": "875/125 mg twice daily", "duration": "5 days"}
+        ],
+        "rationale": "Observe for bacterial co-infection; add antibacterial cover only if clinical/biomarker evidence supports it."
+      },
+      "Severe/Critical": {
+        "referral": "EMERGENCY",
+        "first_line": [
+          {"drug": "supportive care", "route": "-", "dose": "oxygen / ventilatory support", "duration": "-"},
+          {"drug": "ceftriaxone", "route": "IV", "dose": "2 g once daily", "duration": "review at 48-72 h"},
+          {"drug": "clarithromycin", "route": "IV/oral", "dose": "500 mg twice daily", "duration": "review at 48-72 h"}
+        ],
+        "add_if_influenza": [
+          {"drug": "oseltamivir", "route": "oral", "dose": "75 mg twice daily", "duration": "5 days"}
+        ],
+        "rationale": "Severe viral pneumonia frequently has bacterial co-infection; cover empirically as for severe CAP and support oxygenation."
+      }
+    },
+
+    "Normal": {
+      "Mild": {
+        "referral": "ROUTINE",
+        "first_line": [
+          {"drug": "no antibiotic indicated", "route": "-", "dose": "-", "duration": "-"}
+        ],
+        "rationale": "No radiographic pneumonia detected. Antibiotics are not indicated; investigate alternative causes of symptoms and safety-net."
+      }
+    }
+  },
+
+  "modifiers": {
+    "hiv_positive": "HIV-positive: consider opportunistic infections — for severe/hypoxic disease consider Pneumocystis jirovecii pneumonia (add cotrimoxazole) and screen for tuberculosis; review ART and cotrimoxazole prophylaxis.",
+    "prior_antibiotic_use": "Recent antibiotic exposure raises the chance of resistant organisms — consider broadening cover and consult the local antibiogram.",
+    "elderly": "Age >= 65: lower the threshold for admission and review renal dosing.",
+    "low_spo2": "SpO2 < 92%: administer oxygen and treat as at least severe; escalate referral urgency."
+  }
+}
